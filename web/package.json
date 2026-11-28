@@ -1,0 +1,10 @@
+{
+  "name": "markitdown-web-assets",
+  "private": true,
+  "description": "Browser libraries served to the page (copied into the image at build time). Renovate keeps these current.",
+  "license": "MIT",
+  "dependencies": {
+    "dompurify": "3.4.17",
+    "marked": "18.2.0"
+  }
+}

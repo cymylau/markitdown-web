@@ -1,0 +1,15 @@
+# Local settings (addresses, host names): see .env.example
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node (only used inside the Docker build stage)
+web/node_modules/
+
+# Claude Code per-user settings
+.claude/settings.local.json

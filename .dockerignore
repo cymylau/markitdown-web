@@ -1,0 +1,16 @@
+__pycache__
+*.pyc
+.git
+.github
+.venv
+tests
+README.md
+renovate.json
+requirements.in
+docker-compose.yml
+Caddyfile
+web/node_modules
+.env
+.env.*
+.gitignore
+CLAUDE.md

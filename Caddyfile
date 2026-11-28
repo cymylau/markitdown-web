@@ -1,0 +1,24 @@
+{
+	# No admin API, no automatic HTTPS (plain HTTP on the LAN), no access log.
+	admin off
+	auto_https off
+}
+
+:8000 {
+	# Answer only to this server's own names. Blocks DNS rebinding, where a hostile
+	# domain is pointed at this server so an outside web page can talk to it.
+	# Set ALLOWED_HOSTS in docker-compose.yml.
+	@unknown_host not host {$ALLOWED_HOSTS}
+	respond @unknown_host "Unknown host name" 421 {
+		close
+	}
+
+	# Refuse oversized uploads before they're received: 50 MB file limit, plus
+	# room for the multipart wrapping. Without this, the app only finds out after
+	# the whole body has filled its RAM-backed /tmp.
+	request_body {
+		max_size 52MB
+	}
+
+	reverse_proxy markitdown-web:8000
+}

@@ -28,12 +28,18 @@ From this folder:
 
 ```bash
 cp .env.example .env           # then edit it (see "Configuration")
-docker compose up -d --build   # start, or rebuild after changes
+docker compose up -d           # start, or update to the latest published image
 docker compose logs -f         # follow the logs
 docker compose down            # stop and remove
 ```
 
-Both containers restart automatically after a reboot.
+This runs the published image, `ghcr.io/cymylau/markitdown-web:latest`: CI builds it from
+`main` and only publishes it once the smoke test passes. `up` checks for a newer one every time,
+so to update after a push, wait for CI to finish and run `docker compose up -d` again. Both
+containers restart automatically after a reboot.
+
+To try a change before publishing it, build and smoke-test it locally (`docker build -t
+markitdown-web .`, then the commands in `CLAUDE.md`), or open a pull request and let CI do it.
 
 ### Configuration
 
@@ -51,7 +57,7 @@ them). With no `.env`, the converter is reachable from the host itself only.
 | Container | Image | Job |
 |---|---|---|
 | `markitdown-proxy` | `caddy:2.11.9-alpine` (pinned by digest) | Listens on port 8000 and forwards requests to the app. Nothing else: no admin API, no HTTPS, no access log. |
-| `markitdown-web` | built from `Dockerfile` | FastAPI app (`app.py`) serving the page (`index.html`) and the API. Each conversion runs in its own worker process (`worker.py`). |
+| `markitdown-web` | `ghcr.io/cymylau/markitdown-web`, built from `Dockerfile` by CI | FastAPI app (`app.py`) serving the page (`index.html`) and the API. Each conversion runs in its own worker process (`worker.py`). |
 
 The app is on an **internal-only Docker network** with no route to the internet or the LAN.
 The proxy is the only container on both networks.
@@ -475,11 +481,12 @@ whenever a pinned version has an update, and CI tests it before you merge:
 - exiftool: new Debian package versions, via a custom rule reading the `# renovate:` comment.
 - Preview libraries: `web/package.json` and its lockfile, like any npm project.
 - GitHub Actions: new releases, grouped into one PR.
+- The Renovate GitHub App must be installed on the repository for any of this to run.
 - Releases must be 3 days old before Renovate proposes them.
 - Python stays on 3.12 until moved deliberately, because the lock file is generated for it.
 
-**Deploying** still builds locally (`docker compose up -d --build`); switching
-`docker-compose.yml` to the published `ghcr.io` image is optional.
+**Deploying** uses the published image: `docker compose up -d` pulls the latest one. Renovate
+doesn't track this image itself (CI republishes it from `main`, so that would loop).
 
 ## License
 

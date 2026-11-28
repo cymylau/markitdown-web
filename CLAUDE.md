@@ -12,8 +12,8 @@ privacy, limits or what the app can reach.
 ## Commands
 
 ```bash
-docker compose up -d --build            # build and (re)deploy both containers
-docker compose build --pull --no-cache  # fully fresh build (normal builds reuse cached layers/versions)
+docker compose up -d                    # deploy/update to the latest published image (ghcr.io)
+docker build --pull --no-cache -t markitdown-web .   # local build, only for testing before a push
 docker compose logs -f markitdown-web   # app logs (file type, size, timing, peak memory; never names)
 docker compose config --quiet           # validate docker-compose.yml (CI runs this)
 ```
@@ -23,8 +23,12 @@ git-ignored `.env`, see `.env.example`). Once that's a LAN address, `http://loca
 **not** work on the host; use the LAN address. The proxy also rejects unknown `Host` names (421).
 Never commit `.env`, real addresses or host names: this is a public repository.
 
-**Smoke test** (the only test suite; CI runs exactly this). It runs *inside* a freshly built container,
-which has no curl and no network:
+Deployments run only the **published** image (`ghcr.io/cymylau/markitdown-web:latest`), never a local
+build: changes reach the server by pushing to `main`, waiting for CI, then `docker compose up -d`.
+
+**Smoke test** (the only test suite; CI runs exactly this). It runs *inside* a container, which has no
+curl and no network. To check the published image, substitute `ghcr.io/cymylau/markitdown-web:latest`
+for `markitdown-web` below:
 
 ```bash
 docker run -d --rm --name mdw-smoke --network none --read-only \

@@ -40,6 +40,12 @@
       "allowedVersions": "/^3\\.12\\./"
     },
     {
+      "description": "This project's own published image: CI republishes it from main, so tracking it here would loop",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/cymylau/markitdown-web"],
+      "enabled": false
+    },
+    {
       "description": "Group GitHub Actions updates into one PR",
       "matchManagers": ["github-actions"],
       "groupName": "GitHub Actions"

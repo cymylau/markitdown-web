@@ -1,7 +1,9 @@
 services:
   markitdown-web:
-    build: .
-    image: markitdown-web
+    # The image CI builds, smoke-tests and publishes from main. Every `up` checks for a
+    # newer one. To try local changes instead, build and run the image yourself (see README).
+    image: ghcr.io/cymylau/markitdown-web:latest
+    pull_policy: always
     container_name: markitdown-web
     restart: unless-stopped
 

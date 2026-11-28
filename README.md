@@ -14,13 +14,19 @@ At the top of the page, **File types** and **API** open panels listing the suppo
 showing example `curl` commands (with a link to the interactive docs). **Credits** thanks the
 open-source projects that do the real work, with their licences. **About** explains that this is a
 hobby project for home local-AI enthusiasts, not a production product, and links to GitHub for
-issues. The last button switches between light and dark.
+issues. **A− / A+** change the text size, from 87.5% to 200% of the browser's own default
+(click the percentage to reset), and the last button switches between light and dark.
 
 The GitHub link is a setting, `PROJECT_URL` (https only), defaulting to this repository. If it's
 set to empty, the About panel says the project page isn't published yet.
 
 The page follows the device's light/dark setting. The sun/moon button overrides it and is
 remembered in that browser; switching back to the device's own theme returns to following it.
+
+The text size is also remembered per browser. Everything on the page, including the preview, is
+sized relative to the browser's default font size, so a larger default set in the browser or
+operating system is respected even without the buttons. At 200% the page still fits a phone
+screen without scrolling sideways (tested at 390 px wide).
 
 ## Running it
 

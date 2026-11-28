@@ -19,7 +19,7 @@ from fastapi.staticfiles import StaticFiles
 
 import worker
 
-APP_VERSION = "1.5.0"
+APP_VERSION = "1.6.0"
 MAX_UPLOAD_MB = int(os.environ.get("MAX_UPLOAD_MB", "50"))
 # Conversions allowed in flight at once: one running plus this many minus one waiting.
 # Beyond it, uploads are turned away before their bodies are read.

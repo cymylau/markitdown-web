@@ -4,7 +4,7 @@
   "description": "Browser libraries served to the page (copied into the image at build time). Renovate keeps these current.",
   "license": "MIT",
   "dependencies": {
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.0",
     "marked": "18.2.0"
   }
 }

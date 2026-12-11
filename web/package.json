@@ -5,6 +5,6 @@
   "license": "MIT",
   "dependencies": {
     "dompurify": "3.5.0",
-    "marked": "18.3.0"
+    "marked": "18.4.1"
   }
 }

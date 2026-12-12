@@ -5,6 +5,6 @@
 # MarkItDown extras: local converters only. Deliberately not [all], which adds Azure
 # Document Intelligence, YouTube transcripts and Google speech-to-text: all cloud services.
 markitdown[pdf,docx,pptx,xlsx,xls,outlook]==0.1.9
-fastapi==0.165.0
+fastapi==0.166.0
 uvicorn[standard]==0.54.0
 python-multipart==0.0.34
